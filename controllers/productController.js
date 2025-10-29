@@ -6,7 +6,7 @@ const path = require('path');
 //Listar todos los productos
 exports.listProducts = async (req, res) => {
     try{
-        const products = (await Product.find()).toSorted({ createdAt: -1 });
+        const products = await Product.find().sort('-createdAt');
         res.render('products/list', {
             title: 'Lista de Productos',
             products
@@ -19,7 +19,7 @@ exports.listProducts = async (req, res) => {
 
 //Mostrar formulario de creación
 exports.createForm = (req, res) => {
-    res.render('producs/form', {
+    res.render('products/form', {
         title: 'Crear Producto',
         product: {}
     });
@@ -68,7 +68,7 @@ exports.editForm = async (req, res) => {
         res.render('products/form', {
             title: 'Editar Producto',
             product,
-            isedit: true
+            isEdit: true
         });
     }catch(error) {
         console.error(error);
@@ -93,7 +93,7 @@ exports.updateProduct = async (req, res) => {
         const { nombre, precio, descripcion } = req.body;
         const product = await Product.findById(req.params.id);
 
-        if(!products){
+        if(!product){
             return res.status(404).send('Producto no encontrado');
         }
 
@@ -114,7 +114,7 @@ exports.updateProduct = async (req, res) => {
             product.imagen = req.file.filename;
         }
 
-        await producto.save();
+        await product.save();
         res.redirect('/products');
     }catch (error){
         console.error(error);
@@ -132,8 +132,8 @@ exports.deleteProduct = async(req, res) => {
         }
 
         //Eliminar imagen si no es la por defecto
-        if(product.imagen !== 'defauljpg'){
-            const imagePath = PassThrough.join(__dirname, '../uploads', product.imagen);
+        if(product.imagen !== 'default.jpg'){
+            const imagePath = path.join(__dirname, '../uploads', product.imagen);
             try{
                 await fs.unlink(imagePath);
             }catch (err){

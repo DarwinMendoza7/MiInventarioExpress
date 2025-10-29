@@ -17,7 +17,11 @@ app.engine('hbs', engine({
     extname: '.hbs',
     defaultLayout: 'main',
     layoutsDir: path.join(__dirname, 'views/layouts'),
-    partialsDir: path.join(__dirname, 'views/partials')
+    partialsDir: path.join(__dirname, 'views/partials'),
+    runtimeOptions: {
+        allowProtoPropertiesByDefault: true,
+        allowProtoMethodsByDefault: true
+    }
 }));
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
@@ -39,6 +43,11 @@ app.use(session({
     }
 }));
 
+app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
+
 //Rutas
 const productRoutes = require('./routes/products');
 const authRoutes =  require('./routes/auth');
@@ -53,5 +62,5 @@ app.get('/', (req, res) =>{
 
 //Iniciar servidor
 app.listen(PORT, () => {
-    console.log('Servidor corriendo en http://localhost:${PORT}');
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

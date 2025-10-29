@@ -1,36 +1,20 @@
 <div class="page-header">
-    <h1>{{
-        #if
-        is Edit}}Editar Producto{{else}}Crear Producto{{
-            /if
-        }}</h1>
+    <h1>{{#if isEdit}}Editar Producto{{else}}Crear Producto{{/if}}</h1>
         <a href="/products" class="btn btn-secondary"><- Volver</a>
 </div>
 
 <div class="form-container">
-    {{
-        #if errors
-    }}
+    {{#if errors}}
     <div class="alert alert-error">
         <ul>
-            {{
-                #each errors
-            }}
+            {{#each errors}}
             <li>{{this.msg}}</li>
-            {{
-                /each
-            }}
+            {{/each}}
         </ul>
     </div>
-    {{
-        /if
-    }}
+    {{/if}}
 
-    <form action="/products/{{
-        #if
-        is Edit}} edit/{{product._id}}{{else}}create{{
-            /if
-    }}"
+    <form action="/products/{{#if isEdit}}edit/{{product._id}}{{else}}create{{/if}}"
 
     method="POST"
     enctype="multipart/form-data"
@@ -50,7 +34,7 @@
     <div class="form-group">
         <label for="precio">Precio *</label>
         <input
-        type="numbre"
+        type="number"
         id="precio"
         name="precio"
         value="{{product.precio}}"
@@ -72,17 +56,12 @@
 
     <div class="form-group">
         <label for="imagen">Imagen del Producto</label>
-        {{
-            #if
-            product.imagen}}
+        {{#if product.imagen}}
             <div class="current-image">
-                <img src="/uploads/{{product.image}}" alt="Imagen actual" style="max-width: 200px;">
+                <img src="/uploads/{{product.imagen}}" alt="Imagen actual" style="max-width: 200px;">
                 <p><small>Imagen actual. Sube una nueva para reemplazarla</small></p>
             </div>
-            {{
-                /if
-                
-            }}
+            {{/if}}
             <input
             type="file"
             id="imagen"
@@ -93,11 +72,7 @@
 
     <div class="form-actions">
         <button type="submit" class="btn btn-primary">
-            {{
-                #if
-                isEdit}}Actualizar Producto{{else}}Crear Producto{{
-                    /if
-            }}
+            {{#if isEdit}}Actualizar Producto{{else}}Crear Producto{{/if}}
         </button>
         <a href="/products" class="btn btn-secondary">Cancelar</a>
     </div>
