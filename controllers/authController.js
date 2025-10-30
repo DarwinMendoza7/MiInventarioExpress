@@ -98,7 +98,7 @@ exports.register = async(req, res) => {
     const errors = validationResult(req);
 
     if(!errors.isEmpty()){
-        return res.render('autj/register', {
+        return res.render('auth/register', {
             title: 'Registrarse',
             errors: errors.array(),
             username: req.body.username,
@@ -137,7 +137,7 @@ exports.register = async(req, res) => {
             role: user.role
         };
 
-        res.redirect('products');
+        res.redirect('/products');
     }catch(error){
         console.error(error);
         res.render('auth/register', {
