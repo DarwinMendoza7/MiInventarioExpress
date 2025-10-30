@@ -51,16 +51,48 @@ app.use((req, res, next) => {
 //Rutas
 const productRoutes = require('./routes/products');
 const authRoutes =  require('./routes/auth');
+const chatRoutes = require('./routes/chat');
 
 app.use('/products', productRoutes);
 app.use('/auth', authRoutes);
+app.use('/chat', chatRoutes);
 
 //Ruta principal
 app.get('/', (req, res) =>{
     res.redirect('/products');
 });
 
-//Iniciar servidor
-app.listen(PORT, () => {
+//Iniciar servidor con Socket.io
+const http = require('http');
+const socketIo = require('socket.io');
+
+const server = http.createServer(app);
+const io = socketIo(server);
+
+//Configurar Socket.io
+io.on('connection', (socket) => {
+    console.log('Usuario conectado:', socket.id);
+
+    //Escuchar mensajes del chat
+    socket.on('chat-message', (data) => {
+        console.log('Mensaje recibido:', data);
+        //Enviar mensaje a todos los usuarios conectados
+        io.emit('chat-message', {
+            username: data.username,
+            message: data.message,
+            timestamp: new Date().toLocaleDateString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit'
+            })
+        });
+    });
+
+    //Usuario desconectado
+    socket.on('disconnect', () => {
+        console.log('Usuario desconectado:', socket.id);
+    });
+});
+
+server.listen(PORT, () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
