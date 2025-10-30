@@ -81,7 +81,6 @@ MiInventarioExpress es una aplicación web completa desarrollada con Node.js y E
     ├──models/
     │   ├──Product.js                    # Modelo de Producto
     │   └──User.js                       # Modelo de Usuario
-    ├──node_modules/
     ├──public/
     │   ├──css/
     │   │   └──style.css                 # Estilos personalizados  
